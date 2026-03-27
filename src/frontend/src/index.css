@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Deep navy #0B1E34 */
+    --background: 0.19 0.055 245;
+    /* Near-white #F2F6FA */
+    --foreground: 0.96 0.01 240;
+    /* Slightly lighter navy card */
+    --card: 0.22 0.055 245;
+    --card-foreground: 0.96 0.01 240;
+    --popover: 0.22 0.055 245;
+    --popover-foreground: 0.96 0.01 240;
+    /* Yellow */
+    --primary: 0.85 0.2 85;
+    --primary-foreground: 0.15 0.04 85;
+    /* Dark slate secondary */
+    --secondary: 0.26 0.05 245;
+    --secondary-foreground: 0.96 0.01 240;
+    /* Muted */
+    --muted: 0.25 0.04 245;
+    --muted-foreground: 0.62 0.02 240;
+    /* Accent */
+    --accent: 0.26 0.055 245;
+    --accent-foreground: 0.85 0.2 85;
+    /* Destructive red */
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.96 0.01 240;
+    /* Borders */
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.85 0.2 85;
+    /* Charts */
+    --chart-1: 0.85 0.2 85;
+    --chart-2: 0.6 0.12 200;
+    --chart-3: 0.5 0.1 145;
+    --chart-4: 0.7 0.18 320;
+    --chart-5: 0.75 0.18 260;
+    /* Sidebar */
+    --sidebar: 0.17 0.05 248;
+    --sidebar-foreground: 0.96 0.01 240;
+    --sidebar-primary: 0.85 0.2 85;
+    --sidebar-primary-foreground: 0.15 0.04 85;
+    --sidebar-accent: 0.25 0.04 245;
+    --sidebar-accent-foreground: 0.96 0.01 240;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.85 0.2 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "BricolageGrotesque", "Inter", sans-serif;
+  }
+}
+
+/* Blueprint pipe SVG background */
+.blueprint-bg {
+  background-image: linear-gradient(oklch(1 0 0 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 3%) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Pulse ring animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+@keyframes alarm-flash {
+  0%,
+  100% {
+    background-color: oklch(0.55 0.22 25 / 20%);
+  }
+  50% {
+    background-color: oklch(0.55 0.22 25 / 50%);
+  }
+}
+
+.alarm-flash {
+  animation: alarm-flash 0.5s ease-in-out infinite;
+}
